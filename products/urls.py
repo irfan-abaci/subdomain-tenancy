@@ -1,7 +1,7 @@
 from django.urls import path
 
-from .views import ProductListCreateAPIView
+from .views import product_list_create
 
 urlpatterns = [
-    path("", ProductListCreateAPIView.as_view(), name="product-list-create"),
+    path("", product_list_create, name="product-list-create"),
 ]

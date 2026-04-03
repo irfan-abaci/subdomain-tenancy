@@ -35,6 +35,15 @@ else:
 # Host suffix for tenant domains (no port). e.g. business1.localhost → schema business1
 TENANT_BASE_DOMAIN = os.environ.get("TENANT_BASE_DOMAIN", "localhost")
 
+# Unknown subdomain (no matching Domain): redirect browser to public signup instead of 404
+DEFAULT_NOT_FOUND_TENANT_VIEW = "subdomain_tenancy.tenant_fallback.redirect_unknown_tenant_to_signup"
+# Path on the public host (see urls.py). Ignored if UNKNOWN_TENANT_SIGNUP_URL is set.
+UNKNOWN_TENANT_SIGNUP_PATH = os.environ.get("UNKNOWN_TENANT_SIGNUP_PATH", "/signup/")
+# Optional full URL override (production). If empty, redirect is built from request + TENANT_BASE_DOMAIN.
+UNKNOWN_TENANT_SIGNUP_URL = os.environ.get("UNKNOWN_TENANT_SIGNUP_URL", "").strip()
+# Fallback when host does not look like *.TENANT_BASE_DOMAIN (e.g. wrong custom domain)
+PUBLIC_PORTAL_BASE_URL = os.environ.get("PUBLIC_PORTAL_BASE_URL", "http://localhost:8000").rstrip("/")
+
 DATABASES = {
     "default": {
         "ENGINE": "django_tenants.postgresql_backend",

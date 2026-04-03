@@ -1,9 +1,22 @@
+from django.http import HttpResponse
 from django_tenants.utils import get_public_schema_name
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .serializers import ClientCreateSerializer
+
+
+def signup_landing(request):
+    host = request.GET.get("unregistered_host", "")
+    extra = f" (unregistered host: {host})" if host else ""
+    body = (
+        "<h1>Sign up</h1>"
+        "<p>Register your organization via the API on this public host:</p>"
+        "<pre>POST /api/public/clients/</pre>"
+        f"<p>{extra}</p>"
+    )
+    return HttpResponse(body)
 
 
 class ClientCreateAPIView(APIView):

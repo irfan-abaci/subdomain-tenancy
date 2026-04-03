@@ -17,8 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from customers.views import signup_landing
+
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("signup/", signup_landing, name="signup"),
     path("api/public/", include("customers.urls")),
     path("api/products/", include("products.urls")),
 ]
